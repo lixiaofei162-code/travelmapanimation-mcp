@@ -6,6 +6,31 @@ This MCP server takes an ordered list of places (name, latitude, longitude), wor
 
 It runs fully offline: no network access, no accounts, nothing collected. The only thing it writes is one `.json` file in the folder you choose.
 
+## Install
+
+**Claude Desktop (one click):** download `travelmapanimation-mcp.mcpb` from the latest release at https://github.com/lixiaofei162-code/travelmapanimation-mcp/releases/latest and double-click it.
+
+**Claude Code:**
+
+```bash
+claude mcp add routereel -- npx -y github:lixiaofei162-code/travelmapanimation-mcp
+```
+
+**Other MCP clients** (Cursor, Cline, Windsurf and so on):
+
+```json
+{
+  "mcpServers": {
+    "routereel": {
+      "command": "npx",
+      "args": ["-y", "github:lixiaofei162-code/travelmapanimation-mcp"]
+    }
+  }
+}
+```
+
+Requires Node.js 20 or newer. No API keys.
+
 ## Tools
 
 | Tool | What it does |

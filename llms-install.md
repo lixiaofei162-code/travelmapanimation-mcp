@@ -2,7 +2,22 @@
 
 travelmapanimation-mcp is a stdio MCP server (Node.js 20 or newer). It needs no API keys and no network access.
 
-Server config, with the folder where this project was downloaded or unpacked:
+Quickest server config (runs straight from GitHub):
+
+```json
+{
+  "mcpServers": {
+    "routereel": {
+      "command": "npx",
+      "args": ["-y", "github:lixiaofei162-code/travelmapanimation-mcp"]
+    }
+  }
+}
+```
+
+In Claude Code: `claude mcp add routereel -- npx -y github:lixiaofei162-code/travelmapanimation-mcp`
+
+Or, with the folder where this project was downloaded or unpacked:
 
 ```json
 {
