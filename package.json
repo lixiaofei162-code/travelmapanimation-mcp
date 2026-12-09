@@ -1,12 +1,37 @@
 {
-  "name": "travelmap-mcp",
+  "name": "travelmapanimation-mcp",
   "version": "0.1.0",
   "description": "MCP server that turns a list of places into a RouteReel route file (.routereel.json) you can open in the RouteReel studio. Fully offline.",
   "type": "module",
   "main": "src/server.js",
-  "scripts": {
-    "test": "node --test test/rules.test.mjs"
+  "bin": {
+    "travelmapanimation-mcp": "src/server.js"
   },
+  "files": [
+    "src",
+    "assets",
+    "README.md",
+    "llms-install.md",
+    "manifest.json",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test:studio": "node --no-warnings --test test/studio/compat.studio.mjs",
+    "verify:pack": "node scripts/verify-pack.mjs",
+    "test": "node --test test/rules.test.mjs test/route.test.mjs test/routefile.test.mjs test/contract.test.mjs test/videotypes.test.mjs test/format.test.mjs test/server.test.mjs test/package.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "travel",
+    "map",
+    "route",
+    "animation",
+    "video",
+    "routereel"
+  ],
+  "homepage": "https://travelmapanimation.com/",
+  "author": "travelmapanimation.com",
   "license": "MIT",
   "engines": {
     "node": ">=20"
