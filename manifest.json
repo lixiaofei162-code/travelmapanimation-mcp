@@ -1,0 +1,43 @@
+{
+  "manifest_version": "0.3",
+  "name": "travelmapanimation-mcp",
+  "display_name": "RouteReel Travel Map Animation",
+  "version": "0.1.0",
+  "description": "Turn a list of places into a RouteReel route file and play it as an animated travel-map video.",
+  "long_description": "Give the assistant a trip (places with latitude and longitude). It works out the distance and transport for every leg and saves a .routereel.json file. Open that file in the free RouteReel studio at https://travelmapanimation.com/studio to play or export the animated map video. Runs fully offline: no network access, no data collected, and the only thing it writes is one .json file in the folder you choose.",
+  "author": {
+    "name": "RouteReel",
+    "url": "https://travelmapanimation.com/"
+  },
+  "homepage": "https://travelmapanimation.com/",
+  "icon": "assets/icon-512.png",
+  "license": "MIT",
+  "keywords": ["travel", "map", "route", "animation", "video", "routereel"],
+  "server": {
+    "type": "node",
+    "entry_point": "src/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/src/server.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "create_route_file",
+      "description": "Turn places (name, latitude, longitude) into a .routereel.json file that opens in the RouteReel studio."
+    },
+    {
+      "name": "preview_route",
+      "description": "Show each leg's distance and transport for a list of places without writing a file."
+    },
+    {
+      "name": "list_video_types",
+      "description": "List the 8 kinds of animated map video RouteReel makes, with links."
+    }
+  ],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}
