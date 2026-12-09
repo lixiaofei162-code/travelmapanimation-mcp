@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const REPO = 'https://github.com/lixiaofei162-code/travelmapanimation-mcp';
 const pkg = JSON.parse(read('package.json'));
 const manifest = fs.existsSync(path.join(ROOT, 'manifest.json')) ? JSON.parse(read('manifest.json')) : null;
 
@@ -70,8 +71,35 @@ test('every *.test.mjs is in npm test, and the studio suite is not', () => {
   assert.ok(pkg.scripts['test:studio'].includes('test/studio/compat.studio.mjs'));
 });
 
-test('no server.json yet (created at publish time)', () => {
-  assert.ok(!fs.existsSync(path.join(ROOT, 'server.json')));
+test('server.json is valid for the official registry', () => {
+  const s = JSON.parse(read('server.json'));
+  assert.equal(s.name, 'com.travelmapanimation/routereel');
+  assert.equal(pkg.mcpName, s.name);
+  assert.equal(s.version, pkg.version);
+  assert.ok(s.description.length <= 100, 'description <= 100 chars');
+  assert.equal(s.repository.url, REPO);
+  const p = s.packages[0];
+  assert.equal(p.registryType, 'mcpb');
+  assert.equal(p.identifier, `${REPO}/releases/download/v${pkg.version}/travelmapanimation-mcp.mcpb`);
+  assert.match(p.fileSha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual(p.transport, { type: 'stdio' });
+});
+
+test('server.json stays out of the bundle', () => {
+  assert.match(read('.mcpbignore'), /^server\.json$/m);
+});
+
+test('repository and support links point at the public repo', () => {
+  assert.equal(manifest.repository.url, REPO);
+  assert.equal(manifest.support, `${REPO}/issues`);
+  assert.equal(pkg.repository.url, `git+${REPO}.git`);
+});
+
+test('README and install notes show how to install', () => {
+  const readme = read('README.md');
+  assert.ok(readme.includes(`${REPO}/releases/latest`), 'README links the .mcpb download');
+  assert.ok(readme.includes('npx -y github:lixiaofei162-code/travelmapanimation-mcp'), 'README has the npx command');
+  assert.ok(read('llms-install.md').includes('npx -y github:lixiaofei162-code/travelmapanimation-mcp'));
 });
 
 test('docs/ is git-ignored', () => {

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.travelmapanimation/routereel",
+  "title": "RouteReel Travel Map Animation",
+  "description": "Turn a list of places into an animated travel-map video route file for RouteReel.",
+  "repository": {
+    "url": "https://github.com/lixiaofei162-code/travelmapanimation-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://travelmapanimation.com/",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/lixiaofei162-code/travelmapanimation-mcp/releases/download/v0.1.0/travelmapanimation-mcp.mcpb",
+      "fileSha256": "f0ed5612494f66589c6e057dc2e7e2bb0b2b8b9afe8c85aa66a4af76892e52b7",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
