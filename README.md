@@ -1,5 +1,7 @@
 # RouteReel travel route MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lixiaofei162-code-travelmapanimation-mcp-0ef5af6e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lixiaofei162-code-travelmapanimation-mcp-0ef5af6e)
+
 Turn a list of places into an animated travel-map video.
 
 This MCP server takes an ordered list of places (name, latitude, longitude), works out the distance and the transport for every leg, and saves a `.routereel.json` file. Open that file in the free [RouteReel studio](https://travelmapanimation.com/studio) to play it or export it as a video.
