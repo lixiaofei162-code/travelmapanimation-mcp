@@ -1,6 +1,7 @@
 test/
 scripts/
 docs/
+skills/
 .github/
 .git/
 .gitignore
