@@ -63,6 +63,12 @@ The assistant calls `create_route_file` with:
 
 中文示例：「帮我做一个路线视频：北京坐高铁到上海，再飞东京。」助手会带上经纬度调用 `create_route_file`，并设置 `lang: "zh"`。
 
+## Agent skill
+
+[skills/travel-map-video](skills/travel-map-video/SKILL.md) teaches an AI assistant the whole job: check the stops and coordinates, build the route file with this server (or write a one-line trip sentence when the server is not installed), then play and export the video in the studio.
+
+To use it in Claude Code, copy the `skills/travel-map-video` folder into `~/.claude/skills/`.
+
 ## Open the file in RouteReel
 
 1. Go to https://travelmapanimation.com/studio
